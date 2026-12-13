@@ -1,0 +1,29 @@
+@font-face{font-family:"MM Armen U";src:url("../fonts/MMArmenU-Normal.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"MM Armen U";src:url("../fonts/MMArmenU-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--ink:#031926;--blue:#468189;--soft:#9dbebb;--bg:linear-gradient(160deg,#eef6fb,#d8e9f3 60%,#e6f1f0);--glass:#ffffffa6;--line:#03192620;--ok:#1d6b45;--bad:#a8323e;--btn:#35666d;color-scheme:light}
+[data-theme=dark]{--ink:#e6f0f2;--blue:#9dbebb;--bg:linear-gradient(160deg,#031926,#0a2a3a);--glass:#ffffff0d;--line:#ffffff24;--ok:#7fd6a6;--bad:#ff9aa4;--btn:#35666d;color-scheme:dark}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+body{margin:0 auto;max-width:52rem;min-height:100vh;display:flex;flex-direction:column;padding:0 1rem;color:var(--ink);font:400 1rem/1.65 "MM Armen U",system-ui,sans-serif}
+nav{display:flex;gap:1.5rem;align-items:center;justify-content:flex-end;padding:1rem 0}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--blue)}
+main{flex:1;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 40px #0319261a;padding:clamp(1rem,5vw,3rem);animation:in .3s}
+@keyframes in{from{opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+h1,h2,h3{font-family:"MM Armen U",serif;line-height:1.35;margin:.2em 0 .6em}h1{font-size:clamp(1.7rem,6vw,2.7rem)}h3{font-size:1.05rem}
+.center{text-align:center}
+button,.file{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:.5rem 1rem;cursor:pointer;min-height:2.75rem}
+button:hover,.file:hover{border-color:var(--blue)}button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;margin:1.2rem 0}
+dl{margin:2rem 0 0}dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.5rem 0;text-align:left}dd{margin:0;font-weight:600}
+progress{width:100%;height:4px;accent-color:var(--blue)}
+.q{font-size:1.15rem;font-weight:500}
+.opt{display:flex;gap:.9rem;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.8rem .4rem;margin:0}
+.opt b{flex:none;width:2rem;height:2rem;border:1.5px solid var(--blue);border-radius:50%;display:grid;place-items:center}
+.opt[aria-pressed=true] b{background:var(--ink);border-color:var(--ink);color:#fff}[data-theme=dark] .opt[aria-pressed=true] b{color:#031926}
+.map{display:flex;flex-wrap:wrap;gap:.35rem}.map button{width:2.75rem;padding:0;border-radius:50%}.map .done{background:var(--soft);color:#031926}.map .cur{border:2px solid var(--ink)}
+.score{font:600 3.5rem "MM Armen U",serif}
+article{border-top:1px solid var(--line);padding:1.2rem 0}article p{margin:.35rem 0}
+.ans{padding:.35rem .7rem;border-left:3px solid transparent}.ans.good{border-color:var(--ok);color:var(--ok)}.ans.wrong{border-color:var(--bad);color:var(--bad)}
+footer{text-align:center;padding:2rem 0 1.2rem;font-size:.85rem;opacity:.75}
+dialog{color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;max-width:26rem;padding:1.5rem}dialog::backdrop{background:#03192699}
+#toast{position:fixed;bottom:1rem;left:1rem;right:1rem;margin:auto;width:fit-content;background:#031926;color:#fff;padding:.6rem 1rem;border-radius:4px}#toast:empty{display:none}
